@@ -65,11 +65,11 @@ void ProductManager::clearList() {
 }
 
 bool ProductManager::supplierExists(const string& supplierId) {
-    return true;    // TODO: check the supplier list
+    return supplierIdExists(supplierId);       // was: return true;
 }
 
 bool ProductManager::clientExists(const string& clientId) {
-    return true;    // TODO: check the client list
+    return clientIdExists(clientId);           // was: return true;
 }
 
 string ProductManager::addProduct(const string& name, const string& supplierId,

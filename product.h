@@ -22,6 +22,9 @@ std::string toLower(std::string s);
 bool isValidText(const std::string& s);        // not empty, no '|'
 std::string getCurrentDate();                  // "2026-12-02 07:56"
 
+bool supplierIdExists(const std::string& id);
+bool clientIdExists(const std::string& id);
+
 class ProductManager {
 private:
     Product* head;

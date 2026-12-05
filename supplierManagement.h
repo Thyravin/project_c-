@@ -56,6 +56,10 @@ private:
 
 public:
     int total_of_suplier = 0;
+    
+    bool exists(const string& targetId) {
+        return findById(targetId) != nullptr;
+    }
 
     void addSupplier() {
         Supplier* New = new Supplier();
@@ -309,8 +313,10 @@ public:
     }
 };
 
+Suppliers allSuppliers;
+
 void supplierMenu(){
-    Suppliers s;
+    Suppliers& s = allSuppliers ;
     while (true) {
         
         cout << "\n========== SUPPLIER MANAGEMENT ==========\n"

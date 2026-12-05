@@ -61,9 +61,11 @@ class Clients {
     int total_of_client;
     Clients(){
         head=nullptr;
-
+        total_of_client=0; 
     }
-
+    bool exists(const string& targetId) {
+        return findById(targetId) != nullptr;
+    }
     void addClient() {
         string id = readText("Enter Client ID: ");
         if (findById(id) != nullptr) {
@@ -293,14 +295,10 @@ class Clients {
 
 };
 
-
-
-
+Clients allClients;
 
 void ClientManu(){
-    Clients c;
-
-
+    Clients& c = allClients;
 
     while (true) {
        
@@ -316,7 +314,7 @@ void ClientManu(){
         if      (choice == 1) c.addClient();
         else if (choice == 2) c.viewClients();
         else if (choice == 3) c.clientDetails();
-        else if (choice == 4) c.searchClient("09");
+        else if (choice == 4) c.searchClient();
         else if (choice == 5) c.updateClient();
         else if (choice == 6) c.deleteClient();
         else if (choice == 7) c.sortClients();
